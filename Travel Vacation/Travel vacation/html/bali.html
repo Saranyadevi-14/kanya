@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bali Vacation Trip</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    h1 {
+      text-align: center;
+      font-size: 2.7rem;
+      margin-top: 32px;
+      margin-bottom: 38px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .trip-main-section {
+      max-width: 1450px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      background: none;
+      align-items: stretch;
+      border-radius: 18px;
+      /* Card shadow style */
+    }
+    .trip-left {
+      width: 55vw;
+      min-width: 330px;
+      max-width: 770px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-top-left-radius: 18px;
+      border-bottom-left-radius: 18px;
+      overflow: hidden;
+      justify-content: flex-end;
+    }
+    .trip-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+      border-top-left-radius: 18px;
+    }
+    .trip-info-bar {
+      background: #F41507;
+      color: #fff;
+      border-bottom-left-radius: 18px;
+      padding: 26px 24px 19px 19px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 140px;
+    }
+    .trip-info-title {
+      font-size: 1.58rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      letter-spacing: 0.7px;
+      text-shadow: 0 2.5px 8px #d3d3d3;
+    }
+    .trip-info-meta {
+      font-size: 1.13rem;
+      margin-bottom: 12px;
+    }
+    .trip-info-price {
+      font-size: 1.13rem;
+      letter-spacing: 0.5px;
+    }
+    .trip-offer {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      background: none;
+      padding-right: 9px;
+      margin-left: 28px;
+      margin-bottom: 41px;
+    }
+    .trip-rating {
+      margin-top: 11px;
+      color: #fff;
+      font-size: 2.7rem;
+      letter-spacing: 7px;
+      text-shadow: 0 0 9px #9a2a2a;
+    }
+    .trip-rating span {
+      color: #fff500;
+      margin-right: 0px;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2.5px 5px #963;
+    }
+    /* Right details section */
+    .trip-right {
+      flex: 1;
+      min-width: 280px;
+      max-width: 700px;
+      background: #fff;
+      border-top-right-radius: 18px;
+      border-bottom-right-radius: 18px;
+      padding: 46px 44px 16px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .trip-detail-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      margin-top: 7px;
+      color: #111;
+    }
+    .trip-detail-desc {
+      font-size: 1.53rem;
+      margin-bottom: 36px;
+      color: #111;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .trip-perfect-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .trip-perfect-list {
+      margin-bottom: 28px;
+      font-size: 1.13rem;
+      color: #222;
+    }
+    .buy-section {
+      margin-top: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .buy-btn {
+      background: #F41507;
+      border-radius: 18px;
+      font-size: 2rem;
+      font-family: Poppins,sans-serif;
+      color: #fff;
+      border: none;
+      padding: 16px 0px;
+      width: 340px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 2px 15px #dfdfdf;
+      transition: background 0.2s;
+    }
+    .buy-btn:hover {
+      background: #d80303;
+    }
+
+    @media (max-width: 900px) {
+      .trip-main-section { flex-direction: column; }
+      .trip-left, .trip-right { max-width: 100vw; width:100vw; }
+      .trip-img { height: 230px; }
+      .buy-btn { font-size: 0.98rem; width: 99vw;}
+      .trip-right { padding: 19px 12px 8px 12px;}
+    }
+    @media (max-width: 600px) {
+      .trip-img { height: 130px;}
+      h1 { font-size: 1.1rem;}
+      .trip-detail-title { font-size: 1rem;}
+      .trip-detail-desc { font-size: 0.92rem;}
+      .trip-perfect-title { font-size: 0.92rem;}
+      .trip-perfect-list { font-size: 0.79rem;}
+    }
+    .carousel-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.8s cubic-bezier(.8,.33,.33,.78);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 650px;
+      max-width: 650px;
+      width: 100vw;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #F7F8FA;
+      border-radius: 22px;
+      margin: 0 18px;
+      overflow: hidden;
+    }
+    .slide-img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 22px 22px 0 0;
+      margin-bottom: 0;
+    }
+    .slide-caption {
+      font-size: 30px;
+      font-weight: 600;
+      color: #222;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-top: 22px;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+    @media (max-width: 850px) {
+      .carousel-slide { min-width: 96vw; max-width: 96vw;}
+      .slide-img { height: 217px;}
+      .slide-caption { font-size: 1.42rem;}
+    }
+    @media (max-width: 540px) {
+      .carousel-container { padding: 22px 0;}
+      .carousel-slide { min-width: 98vw; max-width: 98vw;}
+      .slide-img { height: 118px;}
+      .slide-caption { font-size: 1rem;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+        <div class="logo-text">Wanderwise</div>
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="booking.html">My Booking</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <h1>Bali Vacation Trip</h1>
+  <div class="trip-main-section">
+    <!-- left -->
+    <div class="trip-left">
+      <img src="images/pack2.png" class="trip-img" alt="Bali">
+      <div class="trip-info-bar">
+        <div>
+          <div class="trip-info-title">Bali Vacation Trip</div>
+          <div class="trip-info-meta">8 Days / 7 Nights</div>
+          <div class="trip-info-price">Rs 25000</div>
+        </div>
+        <div>
+          <div class="trip-offer">50%Off</div>
+          <div class="trip-rating">
+            <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- right -->
+    <div class="trip-right">
+      <div class="trip-detail-title">The Island of the Gods – Where Paradise Meets Culture</div>
+      <div class="trip-detail-desc">Bali is more than just a destination — it’s an experience. From its lush rice terraces and sacred temples to sun-drenched beaches and vibrant markets, Bali offers the perfect balance of relaxation, adventure, and cultural immersion.</div>
+      <div class="trip-perfect-title">Perfect For</div>
+      <div class="trip-perfect-list">
+        Couples and honeymooners<br>
+        Solo travelers<br>
+        Adventure seekers and culture lovers<br>
+        Wellness retreats and digital nomads
+      </div>
+      <div class="buy-section">
+        <button class="buy-btn">Buy now</button>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-container">
+    <div class="carousel-track">
+      <div class="carousel-slide">
+        <img class="slide-img" src="images/img1.jpg" alt="Beach 1">
+        <div class="slide-caption">Bali Destination</div>
+      </div>
+      <div class="carousel-slide">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Beach 2">
+        <div class="slide-caption">California Destination</div>
+      </div>
+      <div class="carousel-slide">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="Beach 3">
+        <div class="slide-caption">Kumpano Destination</div>
+      </div>
+      <div class="carousel-slide">
+        <img class="slide-img" src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="Beach 4">
+        <div class="slide-caption">Maldives Destination</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-main">
+      <!-- Logo Column -->
+      <div class="footer-col">
+        <div class="footer-logo-box">
+          <img class="footer-logo" src="images/logo.png" alt="Wanderwise logo">
+          <div class="footer-brand">Wanderwise</div>
+        </div>
+      </div>
+      <!-- About Us Column -->
+      <div class="footer-col">
+        <div class="footer-heading">About Us</div>
+        <div class="footer-list">Who We Are</div>
+        <div class="footer-list">Our Mission</div>
+        <div class="footer-list">How It Works</div>
+        <div class="footer-list">Success</div>
+        <div class="footer-list">Vacations</div>
+      </div>
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Quick Links</div>
+        <div class="footer-list">Browse</div>
+        <div class="footer-list">Packages</div>
+        <div class="footer-list">Categories</div>
+        <div class="footer-list">Support</div>
+        <div class="footer-list">Blog</div>
+      </div>
+      <!-- Explore Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Explore</div>
+        <div class="footer-list">Adventure</div>
+        <div class="footer-list">Beach</div>
+        <div class="footer-list">City Tours</div>
+        <div class="footer-list">Family</div>
+      </div>
+      <!-- Contact & Social Column -->
+      <div class="footer-col" style="min-width:230px;">
+        <div class="footer-heading">Contact & Social</div>
+        <div class="footer-contact">123 saik Street, Chennai, TN</div>
+        <div class="footer-contact">+91-7867980-688</div>
+        <div class="footer-contact">Wan@wanderwisetravel.com</div>
+        <img class="footer-img-user" src="images/footer.png" alt="Footer User">
+        <div class="footer-follow">
+          <div style="margin-top:10px; font-size:1.35rem;">Follow Us On :</div>
+          <div class="footer-follow-row">
+            <!-- Replace '#' with your social URLs and SVGs with your icons -->
+            <a href="#" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5-3-5-3z"/><path d="M21.8 8.001a2.748 2.748 0 0 0-1.928-1.937C18.083 6 12 6 12 6s-6.083 0-7.872.063A2.745 2.745 0 0 0 2.2 8.001C2 9.7 2 12 2 12s0 2.301.2 3.999c.179.957.925 1.705 1.928 1.938C5.917 18 12 18 12 18s6.083 0 7.872-.063a2.749 2.749 0 0 0 1.928-1.938C22 14.301 22 12 22 12s0-2.3-.2-3.999zm-2.818 8.416C17.851 16.468 12 16.5 12 16.5s-5.851-.032-6.982-.083a1.754 1.754 0 0 1-1.232-.83C3 14.868 3 12 3 12s0-2.867.785-3.995a1.754 1.754 0 0 1 1.233-.831C6.149 7.531 12 7.5 12 7.5s5.851.031 6.982.083c.525.036.96.376 1.232.831C21 9.132 21 12 21 12s0 2.867-.785 3.995a1.754 1.754 0 0 1-1.233.83z"/></svg></a>
+            <a href="#" title="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.805 10.023h-9.18v3.954h5.444c-.251 1.264-1.368 3.707-5.444 3.707-3.278 0-5.963-2.718-5.963-6.083s2.685-6.083 5.963-6.083c1.833 0 3.066.769 3.772 1.428l2.588-2.517C16.615 2.698 14.583 1.75 12.005 1.75c-5.286 0-9.582 4.295-9.582 9.551s4.296 9.551 9.582 9.551c5.523 0 9.194-3.918 9.194-9.418 0-.635-.074-1.109-.194-1.411z"/></svg></a>
+            <a href="#" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.525 8.999H15a1 1 0 0 0-1 1v1.52h3.314l-.431 3.361h-2.883v8.118h-3.478v-8.118H7V9.519h2.522V8.025C9.522 5.569 10.355 4 13.044 4h2.257v3 1Z"/></svg></a>
+            <a href="#" title="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557a9.828 9.828 0 0 1-2.828.775 4.932 4.932 0 0 0 2.164-2.724 9.864 9.864 0 0 1-3.127 1.195 4.924 4.924 0 0 0-8.39 4.482A13.978 13.978 0 0 1 1.671 3.149a4.921 4.921 0 0 0 1.523 6.574A4.896 4.896 0 0 1 .964 9.093v.058a4.925 4.925 0 0 0 3.95 4.827c-.389.107-.8.163-1.224.163-.299 0-.591-.029-.877-.083a4.934 4.934 0 0 0 4.604 3.417A9.868 9.868 0 0 1 0 21.543c3.308 2.117 7.227 3.354 11.444 3.354 13.733 0 21.259-11.377 20.79-21.613A9.797 9.797 0 0 0 24 4.557z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-btm">
+      © 2025 wanderwisevacation. All rights reserved.<br>
+      <span class="footer-policy">
+        <a href="#">Terms &amp; Conditions</a> |
+        <a href="#">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    // Carousel logic
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    let index = 0;
+    const slideWidth = slides[0].offsetWidth + 36; // includes margin
+
+    function moveSlide() {
+      index = (index + 1) % slides.length;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    }
+
+    let timer = setInterval(moveSlide, 1500);
+
+    // Responsive adjustment
+    window.addEventListener('resize', () => {
+      track.style.transform = `translateX(-${index * (slides[0].offsetWidth + 36)}px)`;
+    });
+  </script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

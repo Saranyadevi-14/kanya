@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wishlist Section</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin: 40px 0 28px 0;
+      font-weight: 700;
+    }
+    .wishlist-table-container {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .wishlist-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 26px;
+    }
+    .wishlist-head {
+      background: #F41507;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 600;
+      border-radius: 20px;
+      height: 90px;
+    }
+    .wishlist-head th {
+      padding: 24px 20px;
+      text-align: left;
+      letter-spacing: 1px;
+    }
+    .wishlist-row {
+      background: #fff;
+      transition: box-shadow .15s;
+      border-radius: 24px;
+      box-shadow: 0 2px 10px #ededed;
+    }
+    .wishlist-row td {
+      padding: 36px 18px;
+      font-size: 2rem;
+      color: #222;
+      vertical-align: middle;
+      font-weight: 500;
+    }
+    .product-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #dfdfdf;
+      display: block;
+    }
+    .wishlist-btn {
+      background: #F41507;
+      border: none;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      border-radius: 40px;
+      padding: 18px 48px;
+      box-shadow: 0 3px 18px #efeeee;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .21s, color .21s;
+    }
+    .wishlist-btn:hover {
+      background: #c70a0a;
+      color: #fffbe6;
+    }
+    @media (max-width: 1000px) {
+      .wishlist-row td { font-size: 1.15rem; padding: 18px 8px;}
+      .wishlist-head th { font-size: 1.2rem; padding: 14px 7px;}
+      .product-img {width:92px; height:92px;}
+      .wishlist-btn { font-size: 1.01rem; padding: 9px 22px;}
+    }
+    @media (max-width: 550px) {
+      .wishlist-table-container { padding: 1px;}
+      .wishlist-row td { font-size: 0.74rem; padding: 9px 3px;}
+      .wishlist-head th { font-size: 1rem; padding: 6px 3px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+         <div class="logo-text">Wanderwise</div>
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="booking.html">My Booking</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <h1>Whislist Section</h1>
+  <div class="wishlist-table-container">
+    <table class="wishlist-table">
+      <thead>
+        <tr class="wishlist-head">
+          <th>Product</th>
+          <th>Names</th>
+          <th>Price</th>
+          <th>Trip Date</th>
+          <th>Booking Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="wishlist-row">
+          <td>
+            <img class="product-img" src="images/img1.jpg"alt="Bali Vacation Trip">
+          </td>
+          <td>Bali Vacation Trip</td>
+          <td>Rs.25000</td>
+          <td>22 July 2025</td>
+          <td>
+            <button class="wishlist-btn">Add Booking</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>
+    <div class="footer-main">
+      <!-- Logo Column -->
+      <div class="footer-col">
+        <div class="footer-logo-box">
+          <img class="footer-logo" src="images/logo.png" alt="Wanderwise logo">
+          <div class="footer-brand">Wanderwise</div>
+        </div>
+      </div>
+      <!-- About Us Column -->
+      <div class="footer-col">
+        <div class="footer-heading">About Us</div>
+        <div class="footer-list">Who We Are</div>
+        <div class="footer-list">Our Mission</div>
+        <div class="footer-list">How It Works</div>
+        <div class="footer-list">Success</div>
+        <div class="footer-list">Vacations</div>
+      </div>
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Quick Links</div>
+        <div class="footer-list">Browse</div>
+        <div class="footer-list">Packages</div>
+        <div class="footer-list">Categories</div>
+        <div class="footer-list">Support</div>
+        <div class="footer-list">Blog</div>
+      </div>
+      <!-- Explore Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Explore</div>
+        <div class="footer-list">Adventure</div>
+        <div class="footer-list">Beach</div>
+        <div class="footer-list">City Tours</div>
+        <div class="footer-list">Family</div>
+      </div>
+      <!-- Contact & Social Column -->
+      <div class="footer-col" style="min-width:230px;">
+        <div class="footer-heading">Contact & Social</div>
+        <div class="footer-contact">123 saik Street, Chennai, TN</div>
+        <div class="footer-contact">+91-7867980-688</div>
+        <div class="footer-contact">Wan@wanderwisetravel.com</div>
+        <img class="footer-img-user" src="images/footer.png" alt="Footer User">
+        <div class="footer-follow">
+          <div style="margin-top:10px; font-size:1.35rem;">Follow Us On :</div>
+          <div class="footer-follow-row">
+            <!-- Replace '#' with your social URLs and SVGs with your icons -->
+            <a href="#" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5-3-5-3z"/><path d="M21.8 8.001a2.748 2.748 0 0 0-1.928-1.937C18.083 6 12 6 12 6s-6.083 0-7.872.063A2.745 2.745 0 0 0 2.2 8.001C2 9.7 2 12 2 12s0 2.301.2 3.999c.179.957.925 1.705 1.928 1.938C5.917 18 12 18 12 18s6.083 0 7.872-.063a2.749 2.749 0 0 0 1.928-1.938C22 14.301 22 12 22 12s0-2.3-.2-3.999zm-2.818 8.416C17.851 16.468 12 16.5 12 16.5s-5.851-.032-6.982-.083a1.754 1.754 0 0 1-1.232-.83C3 14.868 3 12 3 12s0-2.867.785-3.995a1.754 1.754 0 0 1 1.233-.831C6.149 7.531 12 7.5 12 7.5s5.851.031 6.982.083c.525.036.96.376 1.232.831C21 9.132 21 12 21 12s0 2.867-.785 3.995a1.754 1.754 0 0 1-1.233.83z"/></svg></a>
+            <a href="#" title="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.805 10.023h-9.18v3.954h5.444c-.251 1.264-1.368 3.707-5.444 3.707-3.278 0-5.963-2.718-5.963-6.083s2.685-6.083 5.963-6.083c1.833 0 3.066.769 3.772 1.428l2.588-2.517C16.615 2.698 14.583 1.75 12.005 1.75c-5.286 0-9.582 4.295-9.582 9.551s4.296 9.551 9.582 9.551c5.523 0 9.194-3.918 9.194-9.418 0-.635-.074-1.109-.194-1.411z"/></svg></a>
+            <a href="#" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.525 8.999H15a1 1 0 0 0-1 1v1.52h3.314l-.431 3.361h-2.883v8.118h-3.478v-8.118H7V9.519h2.522V8.025C9.522 5.569 10.355 4 13.044 4h2.257v3 1Z"/></svg></a>
+            <a href="#" title="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557a9.828 9.828 0 0 1-2.828.775 4.932 4.932 0 0 0 2.164-2.724 9.864 9.864 0 0 1-3.127 1.195 4.924 4.924 0 0 0-8.39 4.482A13.978 13.978 0 0 1 1.671 3.149a4.921 4.921 0 0 0 1.523 6.574A4.896 4.896 0 0 1 .964 9.093v.058a4.925 4.925 0 0 0 3.95 4.827c-.389.107-.8.163-1.224.163-.299 0-.591-.029-.877-.083a4.934 4.934 0 0 0 4.604 3.417A9.868 9.868 0 0 1 0 21.543c3.308 2.117 7.227 3.354 11.444 3.354 13.733 0 21.259-11.377 20.79-21.613A9.797 9.797 0 0 0 24 4.557z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-btm">
+      © 2025 wanderwisevacation. All rights reserved.<br>
+      <span class="footer-policy">
+        <a href="#">Terms &amp; Conditions</a> |
+        <a href="#">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+  <script src="js/nav.js"></script>
+</body>
+</html>

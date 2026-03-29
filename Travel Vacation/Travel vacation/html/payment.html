@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .main-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px 90px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin: 60px 0 0 0;
+      min-height: 80vh;
+      padding-right: 40px;
+      padding-left: 40px;
+    }
+    .order-summary {
+      background: #F41507;
+      color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 22px #cacaca;
+      padding: 32px 28px 12px 28px;
+      min-width: 370px;
+      max-width: 400px;
+      font-size: 1.3rem;
+      align-self: flex-start;
+    }
+    .order-summary-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      letter-spacing: .5px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.23rem;
+      margin-bottom: 15px;
+    }
+    .summary-row.big {
+      font-size: 1.50rem;
+      margin-top: 24px;
+      border-top: 1.5px solid #fff;
+      padding-top: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .summary-label { font-weight:500;}
+    .summary-value { font-weight:700;}
+    .summary-meta { color: #fff; margin:0 30px;}
+    .business-class { color: #fff; font-size:1.11rem; font-weight:600;}
+    .payment-section {
+      align-self: flex-start;
+      min-width: 380px;
+      max-width: 660px;
+      width: 100%;
+    }
+    .payment-dropdown {
+      background: #F41507;
+      color: #fff;
+      border-radius: 12px;
+      padding: 28px 28px 18px 28px;
+      box-shadow: 0 8px 22px #e2e2e2;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .dropdown-arrow {
+      display: inline-block;
+      margin-left: 12px;
+      font-size: 2.5rem;
+      vertical-align: middle;
+      transition: transform .2s;
+    }
+    .dropdown-list {
+      margin-top: 13px;
+      font-size: 1.23rem;
+      font-weight: 400;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .dropdown-list.open {
+      display: flex;
+    }
+    .dropdown-option {
+      cursor: pointer;
+      padding: 7px 0;
+      transition: color .18s, font-weight .18s;
+    }
+    .dropdown-option.active,
+    .dropdown-option:hover {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .payment-form {
+      margin-top: 26px;
+      padding: 36px;
+      background: #F41507;
+      border-radius: 12px;
+      color: #fff;
+      box-shadow: 0 8px 22px #e2e2e2;
+      font-size: 1.1rem;
+      display: none;
+      flex-direction: column;
+      gap: 23px;
+      min-width: 340px;
+      max-width: 600px;
+    }
+    .payment-form.open { display: flex;}
+    .form-row {
+      display: flex;
+      gap: 35px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 180px;
+    }
+    .form-label {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff;
+    }
+    .form-input {
+      border-radius: 12px;
+      border: 1.5px solid #ddd;
+      padding: 13px 11px;
+      font-size: 1.12rem;
+      background: #fff;
+      color: #1A1363;
+      font-family: inherit;
+      font-weight: 500;
+      outline: none;
+      margin-bottom: 4px;
+    }
+    .form-input:focus {
+      border: 1.5px solid #1A1363;
+    }
+    .form-btn {
+      background: #fff;
+      color: #222;
+      font-size: 1.2rem;
+      font-family: inherit;
+      border-radius: 11px;
+      box-shadow: 0 2px 11px #ececec;
+      border: none;
+      padding: 18px 38px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin-top: 18px;
+      align-self: flex-end;
+    }
+    .form-btn:hover {
+      background: #f8dada;
+      color: #F41507;
+    }
+    .payment-success {
+      display: none;
+      background: #F41507;
+      color: #fff;
+      padding: 42px;
+      border-radius: 18px;
+      font-size: 2.1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 22px #e2e2e2;
+      margin-top: 50px;
+      text-align: center;
+    }
+    .payment-success.show {
+      display: block;
+      animation: fadeIn .7s;
+    }
+@media (max-width: 992px) {
+  .payment-form {
+    padding: 28px;
+    font-size: 1rem;
+    gap: 18px;
+    min-width: auto;
+    max-width: 520px;
+  }
+
+  .form-row {
+    gap: 20px;
+    flex-wrap: wrap; /* allow stacking if needed */
+  }
+
+  .form-group {
+    min-width: 160px;
+  }
+
+  .form-label {
+    font-size: 1rem;
+  }
+
+  .form-input {
+    font-size: 1rem;
+    padding: 11px 10px;
+  }
+
+  .form-btn {
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    align-self: center;
+  }
+
+  .payment-success {
+    font-size: 1.8rem;
+    padding: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .payment-form {
+    padding: 22px 18px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: 0 4px 16px #e2e2e2;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .form-group {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .form-label {
+    font-size: 1rem;
+  }
+
+  .form-input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 11px 9px;
+  }
+
+  .form-btn {
+    width: 100%;
+    align-self: center;
+    font-size: 1.05rem;
+    padding: 15px 0;
+  }
+
+  .payment-success {
+    font-size: 1.6rem;
+    padding: 26px 20px;
+    border-radius: 12px;
+  }
+}
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(38px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width:1000px) {
+      .main-grid { flex-direction: column; gap: 20px;}
+      .order-summary {min-width:240px; max-width:95vw;}
+      .payment-section {min-width:200px; max-width:97vw;}
+    }
+    @media (max-width:600px) {
+      .main-grid {padding-left:8px; padding-right:8px; margin:22px 0 4px 0;}
+      .payment-dropdown, .payment-form {padding:14px;}
+      .payment-success {padding:18px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+        <div class="logo-text">Wanderwise</div>
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" class="active">Blog</a>
+      <a href="contact.html">Contact us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="booking.html">My Booking</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="main-grid">
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <div class="order-summary-title">Order Summary</div>
+      <div class="summary-row">
+        <span class="summary-label">Booking package</span>
+        <span class="summary-value">1</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Subtotal</span>
+        <span class="summary-value">Rs.25000</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Taxes</span>
+        <span class="summary-value">Rs.00.0</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Coupen Discount</span>
+        <span class="summary-value">Rs.5000</span>
+      </div>
+      <div class="summary-row big">
+        <span class="summary-label">Total</span>
+        <span class="business-class">Business Class</span>
+        <span class="summary-value">Rs.20000</span>
+      </div>
+    </div>
+
+    <!-- Payment Section -->
+    <div class="payment-section">
+      <!-- Payment Dropdown -->
+      <div class="payment-dropdown" id="payDropdown">
+        Payment Selection <span class="dropdown-arrow" id="arrow">&#9650;</span>
+        <div class="dropdown-list" id="payList">
+          <div class="dropdown-option" data-value="Credit card">Credit card</div>
+          <div class="dropdown-option" data-value="Debit card">Debit card</div>
+          <div class="dropdown-option" data-value="Google pay">Google pay</div>
+          <div class="dropdown-option" data-value="UPI">UPI</div>
+        </div>
+      </div>
+      <!-- Credit Card Form -->
+      <form class="payment-form" id="creditForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Card Holder Name</label>
+            <input type="text" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-input" maxlength="16" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" class="form-input" placeholder="MM/YY" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cvv</label>
+            <input type="password" class="form-input" maxlength="4" required>
+          </div>
+        </div>
+        <button type="submit" class="form-btn">Proceed</button>
+      </form>
+      <!-- Payment Success -->
+      <div class="payment-success" id="successMsg">
+        Payment Success!<br>
+        Thank you for your booking.
+      </div>
+    </div>
+  </div>
+<footer>
+    <div class="footer-main">
+      <!-- Logo Column -->
+      <div class="footer-col">
+        <div class="footer-logo-box">
+          <img class="footer-logo" src="images/logo.png" alt="Wanderwise logo">
+          <div class="footer-brand">Wanderwise</div>
+        </div>
+      </div>
+      <!-- About Us Column -->
+      <div class="footer-col">
+        <div class="footer-heading">About Us</div>
+        <div class="footer-list">Who We Are</div>
+        <div class="footer-list">Our Mission</div>
+        <div class="footer-list">How It Works</div>
+        <div class="footer-list">Success</div>
+        <div class="footer-list">Vacations</div>
+      </div>
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Quick Links</div>
+        <div class="footer-list">Browse</div>
+        <div class="footer-list">Packages</div>
+        <div class="footer-list">Categories</div>
+        <div class="footer-list">Support</div>
+        <div class="footer-list">Blog</div>
+      </div>
+      <!-- Explore Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Explore</div>
+        <div class="footer-list">Adventure</div>
+        <div class="footer-list">Beach</div>
+        <div class="footer-list">City Tours</div>
+        <div class="footer-list">Family</div>
+      </div>
+      <!-- Contact & Social Column -->
+      <div class="footer-col" style="min-width:230px;">
+        <div class="footer-heading">Contact & Social</div>
+        <div class="footer-contact">123 saik Street, Chennai, TN</div>
+        <div class="footer-contact">+91-7867980-688</div>
+        <div class="footer-contact">Wan@wanderwisetravel.com</div>
+        <img class="footer-img-user" src="images/footer.png" alt="Footer User">
+        <div class="footer-follow">
+          <div style="margin-top:10px; font-size:1.35rem;">Follow Us On :</div>
+          <div class="footer-follow-row">
+            <!-- Replace '#' with your social URLs and SVGs with your icons -->
+            <a href="#" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5-3-5-3z"/><path d="M21.8 8.001a2.748 2.748 0 0 0-1.928-1.937C18.083 6 12 6 12 6s-6.083 0-7.872.063A2.745 2.745 0 0 0 2.2 8.001C2 9.7 2 12 2 12s0 2.301.2 3.999c.179.957.925 1.705 1.928 1.938C5.917 18 12 18 12 18s6.083 0 7.872-.063a2.749 2.749 0 0 0 1.928-1.938C22 14.301 22 12 22 12s0-2.3-.2-3.999zm-2.818 8.416C17.851 16.468 12 16.5 12 16.5s-5.851-.032-6.982-.083a1.754 1.754 0 0 1-1.232-.83C3 14.868 3 12 3 12s0-2.867.785-3.995a1.754 1.754 0 0 1 1.233-.831C6.149 7.531 12 7.5 12 7.5s5.851.031 6.982.083c.525.036.96.376 1.232.831C21 9.132 21 12 21 12s0 2.867-.785 3.995a1.754 1.754 0 0 1-1.233.83z"/></svg></a>
+            <a href="#" title="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.805 10.023h-9.18v3.954h5.444c-.251 1.264-1.368 3.707-5.444 3.707-3.278 0-5.963-2.718-5.963-6.083s2.685-6.083 5.963-6.083c1.833 0 3.066.769 3.772 1.428l2.588-2.517C16.615 2.698 14.583 1.75 12.005 1.75c-5.286 0-9.582 4.295-9.582 9.551s4.296 9.551 9.582 9.551c5.523 0 9.194-3.918 9.194-9.418 0-.635-.074-1.109-.194-1.411z"/></svg></a>
+            <a href="#" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.525 8.999H15a1 1 0 0 0-1 1v1.52h3.314l-.431 3.361h-2.883v8.118h-3.478v-8.118H7V9.519h2.522V8.025C9.522 5.569 10.355 4 13.044 4h2.257v3 1Z"/></svg></a>
+            <a href="#" title="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557a9.828 9.828 0 0 1-2.828.775 4.932 4.932 0 0 0 2.164-2.724 9.864 9.864 0 0 1-3.127 1.195 4.924 4.924 0 0 0-8.39 4.482A13.978 13.978 0 0 1 1.671 3.149a4.921 4.921 0 0 0 1.523 6.574A4.896 4.896 0 0 1 .964 9.093v.058a4.925 4.925 0 0 0 3.95 4.827c-.389.107-.8.163-1.224.163-.299 0-.591-.029-.877-.083a4.934 4.934 0 0 0 4.604 3.417A9.868 9.868 0 0 1 0 21.543c3.308 2.117 7.227 3.354 11.444 3.354 13.733 0 21.259-11.377 20.79-21.613A9.797 9.797 0 0 0 24 4.557z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-btm">
+      © 2025 wanderwisevacation. All rights reserved.<br>
+      <span class="footer-policy">
+        <a href="#">Terms &amp; Conditions</a> |
+        <a href="#">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    // Dropdown toggle
+    const payDropdown = document.getElementById('payDropdown');
+    const payList = document.getElementById('payList');
+    const arrow = document.getElementById('arrow');
+    const creditForm = document.getElementById('creditForm');
+    const successMsg = document.getElementById('successMsg');
+    let dropdownOpen = false;
+
+    payDropdown.addEventListener('click', function(e){
+      if (e.target.classList.contains('dropdown-option')) return;
+      dropdownOpen = !dropdownOpen;
+      payList.classList.toggle('open', dropdownOpen);
+      arrow.style.transform = dropdownOpen ? "rotate(180deg)" : "rotate(0deg)";
+    });
+
+    // Select payment option
+    document.querySelectorAll('.dropdown-option').forEach(opt => {
+      opt.addEventListener('click', function(e){
+        document.querySelectorAll('.dropdown-option').forEach(o => o.classList.remove('active'));
+        e.target.classList.add('active');
+        payDropdown.querySelector('span').previousSibling.textContent = "Payment Selection";
+        if (e.target.getAttribute('data-value') === "Credit card") {
+          creditForm.classList.add('open');
+        } else {
+          creditForm.classList.remove('open');
+        }
+        dropdownOpen = false;
+        payList.classList.remove('open');
+        arrow.style.transform = "rotate(0deg)";
+      });
+    });
+
+    // Payment Success
+    creditForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      creditForm.classList.remove('open');
+      successMsg.classList.add('show');
+    });
+  </script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

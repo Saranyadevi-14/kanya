@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <title>Categories</title>
+  <style>
+  .app-container {
+  display: flex;
+  min-height: 100vh;
+}
+.filter-section {
+  background: #ff1c00;
+  color: #fff;
+  padding: 24px 18px;
+  width: 320px;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.filter-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.filter-group {
+  margin-bottom: 22px;
+}
+
+.filter-label {
+  font-size: 1.4rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.price-range {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.destination-fields {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.inputbox {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: none;
+  width: 48%;
+  font-size: 1rem;
+  outline: none;
+}
+
+.inputbox.duration {
+  width: 100%;
+}
+
+.checkbox-group label,
+.radio-group label {
+  display: block;
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #fff;
+  margin-right: 10px;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
+.filter-submit {
+  margin-top: 17px;
+  background: #fff;
+  color: #ff1c00;
+  border: none;
+  font-size: 1.25rem;
+  padding: 8px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-submit:hover {
+  background: #ffd6cc;
+}
+@media (max-width: 600px) {
+  .filter-section {
+    width: 100%;
+    padding: 20px;
+    border-radius: 0;
+  }
+
+  .filter-section h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .destination-fields {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .inputbox {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .filter-submit {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 10px;
+  }
+}
+@media (min-width: 601px) and (max-width: 992px) {
+  .filter-section {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 26px 24px;
+  }
+
+  .filter-section h2 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .destination-fields {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .inputbox {
+    width: 48%;
+  }
+
+  .filter-submit {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+
+.products-area {
+  flex: 1;
+  padding: 40px 0 0 0;
+}
+
+.products-title {
+  margin-left: 44px;
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #151a2e;
+}
+
+.gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.product-row {
+  display: flex;
+  gap: 34px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-left: 44px;
+  padding-bottom: 14px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.product-row::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  flex: 0 0 calc((100% - 150px) / 3);
+  background: #F31B03;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.22s, transform 0.15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  box-shadow: 0 7px 40px rgba(94, 190, 110, 0.13);
+  transform: translateY(-3px);
+}
+
+.product-img-wrap {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #f5f5f5;
+  position: relative;
+}
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-heart {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 58px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.heart-icon {
+  width: 80px;
+  height: 60px;
+  display: block;
+  position: relative;
+}
+.heart-icon svg {
+  width: 100%; height: 100%;
+  fill: lightgreen;
+  transition: fill 0.2s;
+}
+.heart-icon .pink-dot {
+  position: absolute;
+  top: 18px; left: 8px;
+  width: 10px; height: 10px;
+  background: #ff3a83;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 0 3px #ee73b8;
+}
+
+.product-info {
+  padding: 15px 14px 18px 14px;
+}
+
+.prod-name {
+  font-size: 25px;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.prod-weight {
+  color: white;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.prod-price {
+  font-size: 20px;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.prod-rating {
+  font-size: 1.09rem;
+  color: #f9be23;
+  font-weight: 500;
+}
+.add-btn {
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid #e1e1e1;
+  font-size: 1.08rem;
+  cursor: pointer;
+  padding: 7px 22px;
+  margin-top: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cart-icon {
+  color: #fe6ca6;
+  font-size: 1.28rem;
+}
+@media (max-width: 992px) {
+  .products-title {
+    margin-left: 28px;
+    font-size: 1.9rem;
+  }
+
+  .product-row {
+    gap: 24px;
+    padding-left: 28px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 60px) / 2);
+  }
+
+  .product-img-wrap {
+    height: 200px;
+  }
+
+  .prod-name {
+    font-size: 1.1rem;
+  }
+
+  .prod-price {
+    font-size: 1.15rem;
+  }
+
+  .add-btn {
+    font-size: 1rem;
+    padding: 6px 18px;
+  }
+}
+
+/* Mobile View (max-width: 600px) */
+@media (max-width: 600px) {
+  .products-title {
+    margin-left: 18px;
+    font-size: 1.7rem;
+    text-align: left;
+  }
+
+  .product-row {
+    gap: 18px;
+    padding-left: 18px;
+  }
+
+  .product-card {
+    flex: 0 0 85%;
+  }
+
+  .product-img-wrap {
+    height: 180px;
+  }
+
+  .prod-type {
+    font-size: 1rem;
+  }
+
+  .prod-name {
+    font-size: 1.05rem;
+  }
+
+  .prod-weight, 
+  .prod-price, 
+  .prod-rating {
+    font-size: 0.95rem;
+  }
+
+  .add-btn {
+    font-size: 0.95rem;
+    padding: 6px 16px;
+  }
+
+  .discount-label {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+
+  .card-heart {
+    width: 44px;
+    height: 38px;
+  }
+
+  .heart-icon {
+    width: 60px;
+    height: 44px;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+        <div class="logo-text">Wanderwise</div>
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html"  class="active">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" >Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="packages.html">Packages</a>
+      <a href="blogs.html" >Blog</a>
+      <a href="contact.html">Contact us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="booking.html">My Booking</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="app-container">
+  <div class="filter-section">
+  <h2>Filter Section</h2>
+  
+  <div class="filter-group">
+    <label class="filter-label">Price Range</label>
+    <div class="price-range-labels">
+      <span>10,000</span>
+      <span>2,00,000</span>
+    </div>
+    <input type="range" min="10000" max="200000" value="50000" class="price-range">
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Destination</label>
+    <div class="destination-fields">
+      <input type="text" placeholder="Country" class="inputbox">
+      <input type="text" placeholder="City" class="inputbox">
+    </div>
+    <div class="destination-fields">
+      <input type="text" placeholder="From" class="inputbox">
+      <input type="text" placeholder="To" class="inputbox">
+    </div>
+    <input type="text" placeholder="Duration" class="inputbox duration">
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Trip Type</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox"> Beach holiday</label>
+      <label><input type="checkbox"> Adventure holiday</label>
+      <label><input type="checkbox"> Honeymoon holiday</label>
+      <label><input type="checkbox"> Family Vacation Trip</label>
+      <label><input type="checkbox"> Cultural Trip holiday</label>
+      <label><input type="checkbox"> Budget Travel</label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Accommodation Type</label>
+    <div class="radio-group">
+      <label><input type="radio" name="accommodation"> Hotel</label>
+      <label><input type="radio" name="accommodation"> Resort</label>
+      <label><input type="radio" name="accommodation"> Villa</label>
+      <label><input type="radio" name="accommodation"> Hostel</label>
+      <label><input type="radio" name="accommodation"> Cruise</label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Departure City</label>
+    <div class="radio-group">
+      <label><input type="radio" name="departure"> Mumbai</label>
+      <label><input type="radio" name="departure"> Delhi</label>
+      <!-- Add more cities if needed -->
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Special offer</label>
+    <div class="radio-group">
+      <label><input type="radio" name="offer"> Discount</label>
+      <label><input type="radio" name="offer"> Last minute-deals</label>
+      <label><input type="radio" name="offer"> All-inclusive</label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Suitable for</label>
+    <div class="radio-group">
+      <label><input type="radio" name="suitable"> Solo</label>
+      <label><input type="radio" name="suitable"> Couple</label>
+      <label><input type="radio" name="suitable"> Family</label>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Ratings</label>
+    <div class="radio-group">
+      <label><input type="radio" name="ratings"> 5 star</label>
+      <label><input type="radio" name="ratings"> 4 star & Above</label>
+    </div>
+  </div>
+
+  <button class="filter-submit">Submit</button>
+</div>
+<!-- Products -->
+  <section class="products-area">
+    <div class="products-title">Categories</div>
+    <div class="gallery-rows">
+
+      <!-- ROW 1 -->
+      <div class="product-row" id="productRow1">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pack1.png" alt="Sugar">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Paris</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pack2.png" alt="Ragi Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Bali</div>
+          <div class="prod-weight">8 Days /7 Nights</div>
+          <div class="prod-price">$2200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic3.png" alt="Ashirvaad Attaa">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Cape Town</div>
+          <div class="prod-weight">7 Days /6 Nights</div>
+          <div class="prod-price">$1800</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic4.png" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Rome</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/blog3.png" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">California</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1400</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+    </div>
+
+      <!-- ROW 2 -->
+      <div class="product-row" id="productRow2">
+        <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate1.png" alt="Sugar">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Mangoliya</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate2.png" alt="Ragi Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Megalaya</div>
+          <div class="prod-weight">8 Days /7 Nights</div>
+          <div class="prod-price">$2200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate3.png" alt="Ashirvaad Attaa">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Megalaya</div>
+          <div class="prod-weight">7 Days /6 Nights</div>
+          <div class="prod-price">$2200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate4.png" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Kiyana</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/carte5.jpg" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Ramanfo</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1400</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+    </div>
+
+      <!-- ROW 3 -->
+      <div class="product-row" id="productRow3">
+        <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate6.png" alt="Sugar">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Antartica sea</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate7.png" alt="Ragi Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Salicioni</div>
+          <div class="prod-weight">8 Days /7 Nights</div>
+          <div class="prod-price">$2200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cate8.png" alt="Ashirvaad Attaa">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Swedon</div>
+          <div class="prod-weight">7 Days /6 Nights</div>
+          <div class="prod-price">$1800</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic5.png" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Ocean later</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/blog3.png" alt="Rice Flour">
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-name">Portiyolo</div>
+          <div class="prod-weight">6 Days /5 Nights</div>
+          <div class="prod-price">$1400</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="payment.html" style="text-decoration: none;"><button class="add-btn">Book now</button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>
+    <div class="footer-main">
+      <!-- Logo Column -->
+      <div class="footer-col">
+        <div class="footer-logo-box">
+          <img class="footer-logo" src="images/logo.png" alt="Wanderwise logo">
+          <div class="footer-brand">Wanderwise</div>
+        </div>
+      </div>
+      <!-- About Us Column -->
+      <div class="footer-col">
+        <div class="footer-heading">About Us</div>
+        <div class="footer-list">Who We Are</div>
+        <div class="footer-list">Our Mission</div>
+        <div class="footer-list">How It Works</div>
+        <div class="footer-list">Success</div>
+        <div class="footer-list">Vacations</div>
+      </div>
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Quick Links</div>
+        <div class="footer-list">Browse</div>
+        <div class="footer-list">Packages</div>
+        <div class="footer-list">Categories</div>
+        <div class="footer-list">Support</div>
+        <div class="footer-list">Blog</div>
+      </div>
+      <!-- Explore Column -->
+      <div class="footer-col">
+        <div class="footer-heading">Explore</div>
+        <div class="footer-list">Adventure</div>
+        <div class="footer-list">Beach</div>
+        <div class="footer-list">City Tours</div>
+        <div class="footer-list">Family</div>
+      </div>
+      <!-- Contact & Social Column -->
+      <div class="footer-col" style="min-width:230px;">
+        <div class="footer-heading">Contact & Social</div>
+        <div class="footer-contact">123 saik Street, Chennai, TN</div>
+        <div class="footer-contact">+91-7867980-688</div>
+        <div class="footer-contact">Wan@wanderwisetravel.com</div>
+        <img class="footer-img-user" src="images/footer.png" alt="Footer User">
+        <div class="footer-follow">
+          <div style="margin-top:10px; font-size:1.35rem;">Follow Us On :</div>
+          <div class="footer-follow-row">
+            <!-- Replace '#' with your social URLs and SVGs with your icons -->
+            <a href="#" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5-3-5-3z"/><path d="M21.8 8.001a2.748 2.748 0 0 0-1.928-1.937C18.083 6 12 6 12 6s-6.083 0-7.872.063A2.745 2.745 0 0 0 2.2 8.001C2 9.7 2 12 2 12s0 2.301.2 3.999c.179.957.925 1.705 1.928 1.938C5.917 18 12 18 12 18s6.083 0 7.872-.063a2.749 2.749 0 0 0 1.928-1.938C22 14.301 22 12 22 12s0-2.3-.2-3.999zm-2.818 8.416C17.851 16.468 12 16.5 12 16.5s-5.851-.032-6.982-.083a1.754 1.754 0 0 1-1.232-.83C3 14.868 3 12 3 12s0-2.867.785-3.995a1.754 1.754 0 0 1 1.233-.831C6.149 7.531 12 7.5 12 7.5s5.851.031 6.982.083c.525.036.96.376 1.232.831C21 9.132 21 12 21 12s0 2.867-.785 3.995a1.754 1.754 0 0 1-1.233.83z"/></svg></a>
+            <a href="#" title="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.805 10.023h-9.18v3.954h5.444c-.251 1.264-1.368 3.707-5.444 3.707-3.278 0-5.963-2.718-5.963-6.083s2.685-6.083 5.963-6.083c1.833 0 3.066.769 3.772 1.428l2.588-2.517C16.615 2.698 14.583 1.75 12.005 1.75c-5.286 0-9.582 4.295-9.582 9.551s4.296 9.551 9.582 9.551c5.523 0 9.194-3.918 9.194-9.418 0-.635-.074-1.109-.194-1.411z"/></svg></a>
+            <a href="#" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.525 8.999H15a1 1 0 0 0-1 1v1.52h3.314l-.431 3.361h-2.883v8.118h-3.478v-8.118H7V9.519h2.522V8.025C9.522 5.569 10.355 4 13.044 4h2.257v3 1Z"/></svg></a>
+            <a href="#" title="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557a9.828 9.828 0 0 1-2.828.775 4.932 4.932 0 0 0 2.164-2.724 9.864 9.864 0 0 1-3.127 1.195 4.924 4.924 0 0 0-8.39 4.482A13.978 13.978 0 0 1 1.671 3.149a4.921 4.921 0 0 0 1.523 6.574A4.896 4.896 0 0 1 .964 9.093v.058a4.925 4.925 0 0 0 3.95 4.827c-.389.107-.8.163-1.224.163-.299 0-.591-.029-.877-.083a4.934 4.934 0 0 0 4.604 3.417A9.868 9.868 0 0 1 0 21.543c3.308 2.117 7.227 3.354 11.444 3.354 13.733 0 21.259-11.377 20.79-21.613A9.797 9.797 0 0 0 24 4.557z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-btm">
+      © 2025 wanderwisevacation. All rights reserved.<br>
+      <span class="footer-policy">
+        <a href="#">Terms &amp; Conditions</a> |
+        <a href="#">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+<script>
+const rows = document.querySelectorAll(".product-row");
+rows.forEach(row => {
+  let isDown = false;
+  let startX, scrollLeft;
+  row.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX - row.offsetLeft;
+    scrollLeft = row.scrollLeft;
+  });
+  row.addEventListener("mouseleave", () => (isDown = false));
+  row.addEventListener("mouseup", () => (isDown = false));
+  row.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - row.offsetLeft;
+    const walk = (x - startX) * 0.9;
+    row.scrollLeft = scrollLeft - walk;
+  });
+});
+
+function toggleHeart(btn) {
+  const svg = btn.querySelector("svg");
+  const isActive = svg.style.fill === "red";
+  svg.style.fill = isActive ? "lightgreen" : "red";
+}
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>
